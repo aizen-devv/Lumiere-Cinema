@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumière Cinema — Planner &amp; FAQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/data-loader.js" data-json-src="data/movies.json" defer></script>
+  <script src="js/planner.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">LC</span>
+        <span>Lumière Cinema</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="movies.html" class="nav-link">Movies</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="planner.html" class="nav-link active" aria-current="page">Planner</a></li>
+          <li><a href="booking.html" class="nav-link">Booking</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="movies.html" class="saved-badge-link" aria-label="View saved movies in watchlist">
+          ♥ <span id="saved-count">0</span>
+        </a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">☾ Dark</button>
+        <button type="button" id="burger-btn" class="burger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Budget &amp; Info</span>
+        <h1>Ticket Calculator &amp; Cinema FAQ</h1>
+        <p>
+          Calculate your total cinema visit cost live with snacks and hall upgrades, or expand answers to common visitor questions.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container planner-layout">
+        <!-- Extra Feature: Live Cost Calculator -->
+        <div class="panel" id="ticket-calculator">
+          <h2>Ticket &amp; Snack Calculator</h2>
+          <p class="panel-intro">
+            Choose your hall format, ticket count, and optional cinema combos. Totals update live as you change any input.
+          </p>
+
+          <form class="calc-form" id="calc-form">
+            <div class="field-group">
+              <label for="calc-format">Hall Format</label>
+              <select id="calc-format" class="select-field">
+                <option value="2200">Standard 2D Hall — 2,200 KZT / ticket</option>
+                <option value="3400">IMAX 4K Laser — 3,400 KZT / ticket</option>
+                <option value="5500">VIP Recliner Lounge — 5,500 KZT / ticket</option>
+                <option value="1600">Student Matinee — 1,600 KZT / ticket</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="calc-qty">Number of Tickets (1–12)</label>
+              <input type="number" id="calc-qty" class="input-field" min="1" max="12" value="2">
+              <p class="field-error" id="calc-qty-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field-group">
+              <label>Optional Combos &amp; Extras</label>
+              <div class="addon-list">
+                <label class="checkbox-item">
+                  <span class="checkbox-left">
+                    <input type="checkbox" class="calc-addon" data-name="Large Popcorn &amp; Drink Combo" data-price="1800" data-per-ticket="true">
+                    <span>Large Popcorn &amp; Drink Combo</span>
+                  </span>
+                  <strong>+1,800 KZT / ticket</strong>
+                </label>
+
+                <label class="checkbox-item">
+                  <span class="checkbox-left">
+                    <input type="checkbox" class="calc-addon" data-name="Dolby 3D Polarized Glasses" data-price="400" data-per-ticket="true">
+                    <span>Dolby 3D Polarized Glasses</span>
+                  </span>
+                  <strong>+400 KZT / ticket</strong>
+                </label>
+
+                <label class="checkbox-item">
+                  <span class="checkbox-left">
+                    <input type="checkbox" class="calc-addon" data-name="Artisan Espresso &amp; Pastry" data-price="1200" data-per-ticket="true">
+                    <span>Artisan Espresso &amp; Pastry</span>
+                  </span>
+                  <strong>+1,200 KZT / ticket</strong>
+                </label>
+
+                <label class="checkbox-item">
+                  <span class="checkbox-left">
+                    <input type="checkbox" class="calc-addon" data-name="Collector Premiere Poster" data-price="1500" data-per-ticket="false">
+                    <span>Collector Premiere Poster</span>
+                  </span>
+                  <strong>+1,500 KZT flat</strong>
+                </label>
+              </div>
+            </div>
+
+            <div class="calc-total-box" aria-live="polite">
+              <div>
+                <strong>Estimated Total</strong>
+                <p id="calc-breakdown" class="calc-breakdown">2 tickets × 2,200 KZT</p>
+                <ul id="calc-extras-list" class="calc-extras-list"></ul>
+              </div>
+              <span id="calc-total" class="calc-total-amount">4,400 KZT</span>
+            </div>
+          </form>
+
+          <div class="saved-summary-box">
+            <h3>Your Watchlist Summary</h3>
+            <ul id="saved-watchlist-list" class="saved-summary-list"></ul>
+            <a href="movies.html" class="btn btn-secondary">Browse Movie Catalog</a>
+          </div>
+        </div>
+
+        <!-- Extra Feature: FAQ Accordion -->
+        <div class="panel">
+          <h2>Frequently Asked Questions</h2>
+          <p class="panel-intro">
+            Click any question to view its answer. Opening one item automatically collapses the others.
+          </p>
+
+          <div class="faq-list" id="faq-accordion">
+            <div class="faq-item is-open">
+              <button type="button" class="faq-question" aria-expanded="true">
+                <span>How early should I arrive before the screening starts?</span>
+                <span class="faq-icon">−</span>
+              </button>
+              <div class="faq-answer">
+                Doors open 20 minutes before showtime. For IMAX Laser and special Q&amp;A nights, we recommend arriving at least 15 minutes early to collect snacks and settle in before trailers begin.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Are movies shown in original audio with subtitles?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                Yes. Every evening screening in Halls 3 and 4 plays in the original language with synchronized Kazakh and English subtitles. Dubbed screenings are clearly marked on the schedule.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>How do student discounts work?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                University and high school students with a valid student ID can book Student Matinee screenings before 17:00 on weekdays for 1,600 KZT per ticket.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Can I change or cancel my reserved seats?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                Reservations can be rescheduled or refunded up to 2 hours before the screening time at no extra fee by replying to your confirmation email or visiting the box office.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-question" aria-expanded="false">
+                <span>Are all halls wheelchair accessible?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                Yes. Step-free elevator access, dedicated companion seating, and assistive hearing loops are available across all six auditoriums.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Lumière Cinema · Abay Ave 48, Almaty</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="booking.html">Book Tickets</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumière Cinema — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/project-features.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/auth-ui.js" defer></script>
+  <script src="js/home.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">LC</span>
+        <span>Lumière Cinema</span>
+      </a>
+
+      <nav>
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link active" aria-current="page">Home</a></li>
+          <li><a href="movies.html" class="nav-link">Movies</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="planner.html" class="nav-link">Planner</a></li>
+          <li><a href="booking.html" class="nav-link">Booking</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="movies.html" class="saved-badge-link">
+          ♥ <span id="saved-count">0</span>
+        </a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">☾ Dark</button>
+        <button type="button" id="burger-btn" class="burger-btn" aria-expanded="false" aria-controls="nav-menu">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Almaty Flagship Screenings</span>
+          <h1 class="hero-title">Stories crafted for the big screen, sound, and silence.</h1>
+          <p class="hero-lead">
+            Experience 4K laser projection, Dolby Atmos acoustics, and curated premieres in six intimate halls designed for cinema lovers.
+          </p>
+          <div class="hero-actions">
+            <a href="movies.html" class="btn btn-primary">Explore Now Showing</a>
+            <a href="booking.html" class="btn btn-secondary">Book Your Seats</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <span class="metric-value">6 Halls</span>
+              <span class="metric-label">IMAX, VIP &amp; Art-House</span>
+            </div>
+            <div>
+              <span class="metric-value">4K Laser</span>
+              <span class="metric-label">Calibrated DCI-P3 Screens</span>
+            </div>
+            <div>
+              <span class="metric-value">1,600 KZT</span>
+              <span class="metric-label">Student Matinee Tickets</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="images/cinema-imax-real-wide.jpg" alt="Grand IMAX auditorium with tiered blue seating and a giant screen">
+          <div class="hero-caption">
+            <strong>Hall 1 · Grand IMAX Laser</strong>
+            <span>Dolby Atmos · 280 Seats</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Featured Gallery</span>
+          <h2 id="gallery-heading" class="section-title">Inside Our Halls &amp; Premieres</h2>
+          <p class="section-subtitle">
+            Browse through our screening spaces and this week's premiere stills. Use the buttons or keyboard arrow keys.
+          </p>
+        </div>
+
+        <div class="slider-wrapper" id="cinema-slider" tabindex="0">
+          <div class="slider-viewport">
+            <figure class="slide is-active">
+              <img src="images/cinema-imax-real-wide.jpg" alt="IMAX auditorium with tiered blue seating and a large screen">
+              <figcaption class="slide-caption">
+                <h3>Grand IMAX Laser Hall</h3>
+                <p>Curved 22-meter screen with dual 4K laser projection and 64-channel spatial audio.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="slide">
+              <img src="images/cinema-vip-real-wide.jpg" alt="VIP cinema auditorium with leather recliners and individual side tables">
+              <figcaption class="slide-caption">
+                <h3>VIP Velvet Lounge</h3>
+                <p>Full leather recliners, table-side espresso service, and acoustic isolation.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="slide">
+              <img src="images/cinema-rooftop-real-wide.jpg" alt="Rooftop open-air cinema screening at night with city skyline">
+              <figcaption class="slide-caption">
+                <h3>Rooftop Sky Screen</h3>
+                <p>Open-air weekend classics beneath the evening Almaty sky with wireless headphones.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="slide">
+              <img src="images/feature-interstellar-wide.jpg" alt="Interstellar film still showing Cooper in a spacesuit on an icy planet">
+              <figcaption class="slide-caption">
+                <h3>Featured Film: Interstellar</h3>
+                <p>Christopher Nolan’s 2014 science-fiction adventure about a mission beyond our solar system.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="slide">
+              <img src="images/feature-matrix-wide.jpg" alt="The Matrix film still showing Neo and Trinity in a green-tinted lobby">
+              <figcaption class="slide-caption">
+                <h3>Featured Film: The Matrix</h3>
+                <p>A computer hacker discovers that his reality is a simulation and joins the fight against its controllers.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="slider-controls" style="flex-direction: column; align-items: stretch;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+              <div class="slider-nav-group">
+                <button type="button" id="slider-prev" class="btn btn-secondary">← Previous</button>
+                <button type="button" id="slider-next" class="btn btn-secondary">Next →</button>
+              </div>
+              <span class="slider-counter" id="slider-counter">1 / 5</span>
+            </div>
+            <div class="slider-dots" id="slider-dots" style="justify-content: center;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="formats-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Screening Formats</span>
+          <h2 id="formats-heading" class="section-title">Our Cinema Halls</h2>
+          <p class="section-subtitle">
+            Choose the scale and atmosphere that suit your evening, from a giant laser screen to intimate rooms for original-language and VIP screenings.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="info-card">
+            <span class="info-card-tag">Hall 1 &amp; 2</span>
+            <h3>Grand IMAX Laser</h3>
+            <p>A large curved screen, dual 4K laser projection, and immersive spatial sound bring action and spectacle into sharp focus.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="info-card-tag">Hall 3 &amp; 4</span>
+            <h3>Original Language Halls</h3>
+            <p>Comfortable mid-sized rooms host selected films in their original audio, with Kazakh and English subtitles.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="info-card-tag">Hall 5 &amp; 6</span>
+            <h3>VIP Recliner Lounge</h3>
+            <p>An intimate auditorium with reclining seats, warm lighting, extra room between rows, and a curated snack menu.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="tribute-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">A Cinema Tribute</span>
+          <h2 id="tribute-heading" class="section-title">A Wall for the Stories We Love</h2>
+          <p class="section-subtitle">Our themed handprint wall celebrates memorable screen performances, including a fan-inspired tribute to Leonardo DiCaprio.</p>
+        </div>
+        <article class="info-card">
+          <span class="info-card-tag">Photo Spot</span>
+          <h3>Leave Room for a Little Movie Magic</h3>
+          <p>The display is a decorative cinema tribute, not an authenticated handprint or a claim that any actor has visited Lumière Cinema.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="club-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Weekly Highlights</span>
+          <h2 id="club-heading" class="section-title">Plan Your Next Screening</h2>
+          <p class="section-subtitle">
+            Browse twenty-four films, estimate ticket and snack costs, or get personalized recommendations.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="info-card">
+            <span class="info-card-tag">Catalog</span>
+            <h3>24 Curated Films</h3>
+            <p>Filter by genre, search by director or story, sort by ticket price, and save your favorites to your Watchlist.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="info-card-tag">Festivals</span>
+            <h3>Live Q&amp;A &amp; Marathons</h3>
+            <p>Check the countdown to Almaty Premiere Night and open full event schedules in our interactive event modal.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="info-card-tag">Booking</span>
+            <h3>Smart Ticket Finder</h3>
+            <p>Take our three-question movie quiz on the Booking page and reserve seats instantly with live validation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn">↑ Top</button>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Lumière Cinema · Abay Ave 48, Almaty</p>
+      <div class="footer-links">
+        <a href="movies.html">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="planner.html">Planner &amp; FAQ</a>
+        <a href="booking.html">Book Tickets</a>
+        <a href="account.html">My Account</a>
+        <a href="credits.html">Credits</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumière Cinema — Events &amp; Festivals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/events.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">LC</span>
+        <span>Lumière Cinema</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="movies.html" class="nav-link">Movies</a></li>
+          <li><a href="events.html" class="nav-link active" aria-current="page">Events</a></li>
+          <li><a href="planner.html" class="nav-link">Planner</a></li>
+          <li><a href="booking.html" class="nav-link">Booking</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="movies.html" class="saved-badge-link" aria-label="View saved movies in watchlist">
+          ♥ <span id="saved-count">0</span>
+        </a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">☾ Dark</button>
+        <button type="button" id="burger-btn" class="burger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Festivals &amp; Special Nights</span>
+        <h1>Special Screenings &amp; Premieres</h1>
+        <p>
+          Join director Q&amp;As, midnight marathons, and open-air retrospectives. Click any event for the full schedule.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Extra Feature: Countdown Timer -->
+        <div class="countdown-banner" id="countdown-timer">
+          <div class="countdown-copy">
+            <span class="eyebrow">Next Flagship Premiere</span>
+            <h2>Almaty International Premiere Night</h2>
+            <p id="countdown-status">May 15, 2027 at 19:00 · Hall 1 Grand IMAX</p>
+          </div>
+
+          <div class="countdown-grid" aria-live="off">
+            <div class="countdown-box">
+              <span id="cd-days" class="countdown-num">00</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-box">
+              <span id="cd-hours" class="countdown-num">00</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-box">
+              <span id="cd-minutes" class="countdown-num">00</span>
+              <span class="countdown-label">Min</span>
+            </div>
+            <div class="countdown-box">
+              <span id="cd-seconds" class="countdown-num">00</span>
+              <span class="countdown-label">Sec</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <span class="eyebrow">Upcoming Program</span>
+          <h2 class="section-title">Curated Cinema Nights</h2>
+          <p class="section-subtitle">
+            Open any event card to view the timetable, guest speakers, and included perks inside a modal window.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="event-card">
+            <img src="images/movie-orbital.jpg" alt="Midnight Sci-Fi Marathon screening preview">
+            <div class="event-card-body">
+              <span class="event-date">Friday · 22:00 · Hall 1 IMAX</span>
+              <h3>Midnight Sci-Fi Marathon</h3>
+              <p>Back-to-back IMAX double feature of Orbital Echoes and Desert Signal with midnight espresso bar.</p>
+              <div>
+                <button type="button" class="btn btn-primary open-modal-btn" data-event-id="0">View Details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <img src="images/movie-winter.jpg" alt="Director Q and A Winter in Almaty">
+            <div class="event-card-body">
+              <span class="event-date">Saturday · 18:30 · Hall 3</span>
+              <h3>Director Q&amp;A: Winter in Almaty</h3>
+              <p>Special 35mm-inspired presentation followed by a live conversation with director Madina Serikova.</p>
+              <div>
+                <button type="button" class="btn btn-primary open-modal-btn" data-event-id="1">View Details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <img src="images/cinema-rooftop.jpg" alt="Rooftop Classic Cinema Night">
+            <div class="event-card-body">
+              <span class="event-date">Sunday · 20:30 · Sky Terrace</span>
+              <h3>Rooftop Classic Cinema Night</h3>
+              <p>Open-air retrospective under the stars with wireless hi-fi headphones and warm wool blankets.</p>
+              <div>
+                <button type="button" class="btn btn-primary open-modal-btn" data-event-id="2">View Details</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card">
+            <img src="images/movie-sparrow.jpg" alt="Family Animation Morning">
+            <div class="event-card-body">
+              <span class="event-date">Saturday · 11:00 · Hall 4</span>
+              <h3>Family Animation Morning</h3>
+              <p>Gentle lighting and balanced sound levels for younger viewers featuring Clockwork Sparrow.</p>
+              <div>
+                <button type="button" class="btn btn-primary open-modal-btn" data-event-id="3">View Details</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Extra Feature: Modal Window -->
+  <div id="event-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" id="modal-close-btn" class="modal-close" aria-label="Close modal window">×</button>
+      <h2 id="modal-title" class="modal-title">Event Title</h2>
+      <div id="modal-meta" class="modal-meta"></div>
+      <p id="modal-description"></p>
+      <ul id="modal-highlights" class="modal-list"></ul>
+      <a href="booking.html" class="btn btn-primary">Reserve a Seat</a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Lumière Cinema · Abay Ave 48, Almaty</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="planner.html">Planner &amp; FAQ</a>
+        <a href="booking.html">Book Tickets</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
