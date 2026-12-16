@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumière Cinema — Book Tickets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/common.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/data-loader.js" data-json-src="data/movies.json" defer></script>
+  <script src="js/booking.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">LC</span>
+        <span>Lumière Cinema</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="movies.html" class="nav-link">Movies</a></li>
+          <li><a href="events.html" class="nav-link">Events</a></li>
+          <li><a href="planner.html" class="nav-link">Planner</a></li>
+          <li><a href="booking.html" class="nav-link active" aria-current="page">Booking</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="movies.html" class="saved-badge-link" aria-label="View saved movies in watchlist">
+          ♥ <span id="saved-count">0</span>
+        </a>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">☾ Dark</button>
+        <button type="button" id="burger-btn" class="burger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Seat Reservations</span>
+        <h1>Book Your Screening</h1>
+        <p>
+          Not sure what to watch tonight? Try our Movie Night Finder quiz, then reserve up to 10 seats with instant validation.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container booking-layout">
+        <!-- Extra Feature (Custom Idea): Interactive Movie Night Finder Quiz -->
+        <div class="panel" id="movie-quiz">
+          <h2>Movie Night Finder Quiz</h2>
+          <p class="panel-intro">
+            Pick your mood, preferred runtime, and visual style to get an instant film match from our current lineup.
+          </p>
+
+          <form id="quiz-form">
+            <fieldset class="quiz-fieldset">
+              <legend>1. What mood are you in?</legend>
+              <div class="quiz-options">
+                <label class="quiz-option-label">
+                  <input type="radio" name="mood" value="thrilling" checked>
+                  <span>Thrilling &amp; Fast</span>
+                </label>
+                <label class="quiz-option-label">
+                  <input type="radio" name="mood" value="emotional">
+                  <span>Deep &amp; Emotional</span>
+                </label>
+                <label class="quiz-option-label">
+                  <input type="radio" name="mood" value="light">
+                  <span>Fun &amp; Light</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="quiz-fieldset">
+              <legend>2. Preferred runtime?</legend>
+              <div class="quiz-options">
+                <label class="quiz-option-label">
+                  <input type="radio" name="length" value="short" checked>
+                  <span>Under 110 min</span>
+                </label>
+                <label class="quiz-option-label">
+                  <input type="radio" name="length" value="long">
+                  <span>110+ min Epic</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="quiz-fieldset">
+              <legend>3. Visual atmosphere?</legend>
+              <div class="quiz-options">
+                <label class="quiz-option-label">
+                  <input type="radio" name="style" value="futuristic" checked>
+                  <span>Futuristic Sci-Fi</span>
+                </label>
+                <label class="quiz-option-label">
+                  <input type="radio" name="style" value="real">
+                  <span>Real-World Story</span>
+                </label>
+                <label class="quiz-option-label">
+                  <input type="radio" name="style" value="animated">
+                  <span>Stylized Animation</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-accent">Find My Movie</button>
+          </form>
+
+          <div id="quiz-result" class="quiz-result is-hidden" aria-live="polite">
+            <h3 id="quiz-match-title"></h3>
+            <p id="quiz-match-meta"></p>
+            <p id="quiz-match-desc"></p>
+            <button type="button" id="apply-quiz-btn" class="btn btn-primary">Select in Booking Form</button>
+          </div>
+        </div>
+
+        <!-- R4: Ticket Booking Form with JS Validation + Extra Feature: Character Counter -->
+        <div class="panel">
+          <h2>Reserve Tickets</h2>
+          <p class="panel-intro">
+            All required fields are verified before submission. Choose a screening date from today onward and 1 to 10 tickets.
+          </p>
+
+          <form id="booking-form" class="booking-form" novalidate>
+            <div class="field-group">
+              <label for="full-name">Full Name *</label>
+              <input type="text" id="full-name" class="input-field" placeholder="e.g. Aruzhan Kassymova">
+              <p id="error-full-name" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" class="input-field" placeholder="name@mail.kz">
+                <p id="error-email" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="phone">Phone *</label>
+                <input type="tel" id="phone" class="input-field" placeholder="+7 701 555 0199">
+                <p id="error-phone" class="field-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="movie-select">Movie *</label>
+              <select id="movie-select" class="select-field">
+                <option value="">Choose a movie...</option>
+              </select>
+              <p id="error-movie" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="screening-date">Screening Date *</label>
+                <input type="date" id="screening-date" class="input-field">
+                <p id="error-date" class="field-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="tickets-count">Tickets (1–10) *</label>
+                <input type="number" id="tickets-count" class="input-field" min="1" max="10" value="2">
+                <p id="error-tickets" class="field-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="booking-note">Seating &amp; Accessibility Notes (optional)</label>
+              <textarea id="booking-note" class="textarea-field" rows="4" maxlength="300" placeholder="Preferred row, wheelchair space, or celebration note..."></textarea>
+              <div class="textarea-footer">
+                <span class="metric-label">Max 300 characters</span>
+                <span id="char-counter" class="char-counter">0 / 300</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Confirm Booking</button>
+
+            <div id="form-success" class="form-success" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Lumière Cinema · Abay Ave 48, Almaty</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="events.html">Events</a>
+        <a href="planner.html">Planner &amp; FAQ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumière Cinema — My Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/project-features.css">
+  <script src="js/common.js" defer></script><script src="js/auth-ui.js" defer></script><script src="js/account.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner">
+    <a href="index.html" class="brand"><span class="brand-mark">LC</span><span>Lumière Cinema</span></a>
+    <nav aria-label="Primary navigation"><ul class="nav-menu" id="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li><li><a href="movies.html" class="nav-link">Movies</a></li>
+      <li><a href="events.html" class="nav-link">Events</a></li><li><a href="planner.html" class="nav-link">Planner</a></li>
+      <li><a href="booking.html" class="nav-link">Booking</a></li><li><a href="account.html" class="nav-link active" aria-current="page">My Account</a></li>
+    </ul></nav>
+    <div class="header-actions"><button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">☾ Dark</button><button type="button" id="burger-btn" class="burger-btn" aria-expanded="false" aria-controls="nav-menu"><span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span></button></div>
+  </div></header>
+  <main><section class="page-banner"><div class="container"><span class="eyebrow">Your cinema profile</span><h1>My Account</h1><p id="account-welcome">Sign in to see your cinema activity.</p></div></section>
+    <section class="section"><div class="container">
+      <p id="account-status" class="account-message" role="status"></p><button id="account-login" class="btn btn-primary is-hidden" type="button" onclick="document.getElementById('auth-dialog')?.showModal()">Log in / Create account</button>
+      <div class="account-section"><h2>My Reviews</h2><div id="account-reviews" class="account-list"></div></div>
+      <div class="account-section"><h2>My Watchlist</h2><div id="account-watchlist" class="account-list"></div></div>
+      <div class="account-section"><h2>Make a booking</h2><form id="booking-create-form" class="auth-form account-booking-form"><label for="booking-movie">Movie</label><select id="booking-movie" class="select-field" required></select><label for="booking-screening">Screening time</label><input id="booking-screening" class="input-field" type="datetime-local" required><label for="booking-hall">Hall</label><input id="booking-hall" class="input-field" value="Main Hall" maxlength="80" required><label for="booking-seat">Seat</label><input id="booking-seat" class="input-field" value="A1" maxlength="8" required><button class="btn btn-primary" type="submit">Create booking</button></form></div>
+      <div class="account-section"><h2>My Bookings</h2><div id="account-bookings" class="account-list"></div></div>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p>© 2026 Lumière Cinema · Abay Ave 48, Almaty</p><div class="footer-links"><a href="movies.html">Movies</a><a href="booking.html">Book Tickets</a></div></div></footer>
+</body></html>
